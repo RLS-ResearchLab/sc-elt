@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import torch
 
-from data import extract_images
+from .data import extract_images
 
 
 # ============================================================

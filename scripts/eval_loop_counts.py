@@ -6,7 +6,7 @@ Every loop count uses the same seed, hence the same initial noise and labels.
 
 Example
 -------
-python src/eval_loop_counts.py --checkpoint checkpoints/<run>/looped_dit_run1_final.pt \
+python scripts/eval_loop_counts.py --checkpoint checkpoints/<run>/looped_dit_run1_final.pt \
     --loops 1 2 3 4 --num-samples 1000 --steps 50 --output results/loop_sweep_elt.csv
 """
 
@@ -18,9 +18,9 @@ import torch
 import torchvision.utils as vutils
 from torchmetrics.image.fid import FrechetInceptionDistance
 
-from data import build_dataloader, extract_images
-from loading import FixedLoops, load_trained_model
-from utils import denormalize, sample_labels
+from sc_elt.data import build_dataloader, extract_images
+from sc_elt.loading import FixedLoops, load_trained_model
+from sc_elt.utils import denormalize, sample_labels
 
 
 @torch.no_grad()

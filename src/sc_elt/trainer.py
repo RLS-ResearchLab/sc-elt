@@ -1,32 +1,38 @@
-from utils import (maybe_resume,
-                   InfiniteDataLoader,
-                   move_to_device,
-                   save_checkpoint,set_seed,
-                   setup_environment,build_accelerator,
-                   build_logger,
-                   build_optimizer,
-                   build_scheduler,
-                   load_config,
-                   freeze_model,
-                   build_vae_from_checkpoint,
-                   ELTSchedule,
-                   sample_intermediate_loops,
-                   build_distillation,
-                   build_repa,
-                   denormalize,
-                   EMA,
-                   compute_latent_scaling_factor,
-                   should_upload_checkpoint,
-                   )
-from eval import extract_images,visualize_reconstruction,build_evaluators,build_fid_metric
-from model import build_model
-from  diffusion  import  build_diffusion
-from sample import build_sampler
-from losses import build_loss
-from  data import build_dataloader,extract_labels,compute_scaling_factor,build_latent_dataloader
-import  torch
-import wandb,os
+"""Trainers for the two stages: ``VAETrainer`` (stage 1) and ``DiTTrainer`` (stage 2,
+DiT / Looped-DiT / ELT). ``build_trainer(cfg)`` dispatches on ``cfg["model"]["name"]``.
+"""
+
 import copy
+import os
+
+import torch
+import wandb
+
+from .checkpoint import (
+    build_vae_from_checkpoint,
+    maybe_resume,
+    save_checkpoint,
+    should_upload_checkpoint,
+)
+from .data import build_dataloader, build_latent_dataloader, extract_images
+from .diffusion import build_diffusion
+from .elt import ELTSchedule, build_distillation, build_repa, sample_intermediate_loops
+from .evaluation import build_evaluators, build_fid_metric, visualize_reconstruction
+from .losses import build_loss
+from .models import build_model
+from .optim import build_optimizer, build_scheduler
+from .sampling import build_sampler
+from .utils import (
+    EMA,
+    InfiniteDataLoader,
+    build_accelerator,
+    build_logger,
+    compute_latent_scaling_factor,
+    denormalize,
+    freeze_model,
+    set_seed,
+    setup_environment,
+)
 
 # ============================================================
 # Base Trainer
@@ -582,29 +588,3 @@ def build_trainer(cfg):
     if name not in TRAINER_BUILDERS:
         raise ValueError(f"Unknown trainer type '{name}', expected one of {list(TRAINER_BUILDERS)}")
     return TRAINER_BUILDERS[name](cfg)
-
-if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser(description="Train an ELT model.")
-    parser.add_argument("--config", default="configs/default.yaml", help="Base training configuration")
-    parser.add_argument("--model-config", required=True, help="Model configuration file")
-    parser.add_argument("--batch-size", type=int, default=None, help="Override batch size")
-    parser.add_argument("--lr", type=float, default=None, help="Override learning rate")
-    parser.add_argument("--max-steps", type=int, default=None, help="Override maximum training steps")
-    parser.add_argument("--resume", default=None, help="Checkpoint path to resume training from")
-
-    args = parser.parse_args()
-    cfg = load_config(args.config, args.model_config)
-
-    if args.batch_size is not None:
-        cfg["data"]["batch_size"] = args.batch_size
-    if args.lr is not None:
-        cfg["optimizer"]["lr"] = args.lr
-    if args.max_steps is not None:
-        cfg["train"]["total_steps"] = args.max_steps
-    if args.resume is not None:
-        cfg["train"]["resume"] = args.resume
-
-    trainer = build_trainer(cfg)
-    trainer.train()

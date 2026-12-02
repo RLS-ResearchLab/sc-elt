@@ -2,8 +2,8 @@ import argparse
 import torch
 import yaml
 
-from data import build_latent_cache
-from utils import build_vae_from_checkpoint
+from sc_elt.data import build_latent_cache
+from sc_elt.checkpoint import build_vae_from_checkpoint
 
 
 def main():

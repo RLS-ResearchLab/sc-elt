@@ -2,8 +2,8 @@
 
 Examples
 --------
-python src/generate.py --checkpoint checkpoints/<run>/looped_dit_run1_final.pt
-python src/generate.py --checkpoint <ckpt> --loops 3 --steps 50 --num-images 16 --out samples/loops3.png
+python scripts/generate.py --checkpoint checkpoints/<run>/looped_dit_run1_final.pt
+python scripts/generate.py --checkpoint <ckpt> --loops 3 --steps 50 --num-images 16 --out samples/loops3.png
 """
 
 import argparse
@@ -12,8 +12,8 @@ import os
 import torch
 import torchvision.utils as vutils
 
-from loading import FixedLoops, load_trained_model
-from utils import denormalize, sample_labels
+from sc_elt.loading import FixedLoops, load_trained_model
+from sc_elt.utils import denormalize, sample_labels
 
 
 def main():

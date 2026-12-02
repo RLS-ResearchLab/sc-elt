@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 
 from dataclasses import dataclass
 
-from utils import sample_labels, denormalize
-from data import extract_images
+from .utils import denormalize, sample_labels
+from .data import extract_images
 
 
 # ============================================================
