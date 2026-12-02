@@ -1,35 +1,29 @@
+# Stage 1: ViT-VAE-L (patch 8, RoPE): 256x256x3 image -> 32x32x4 latent.
 model:
   name: vae
-  variant: L
-
+  variant: L                       # T | S | B | L | XL | H | G
   vae:
     patch_size: 8
     in_channels: 3
-
     latent_dim: 4
-
-    attention_type: rope
-
+    attention_type: rope           # rope | mha (sin-cos absolute positions)
     mlp_ratio: 4.0
     dropout: 0.0
     bias: true
 
 loss:
-  beta: 1.0e-6
+  reconstruction: mse              # mse | l1
+  beta: 1.0e-6                     # KL weight
   lpips_weight: 0.1
-  reconstruction: mse
 
 eval:
   every: 1000
-
   reconstruction:
     enabled: true
     num_images: 8
-    
-  fid:
+  fid:                             # reconstruction FID (real test images vs. their reconstructions)
     enabled: true
     fid_num_samples: 1000
 
 train:
   total_steps: 50000
-  resume: null

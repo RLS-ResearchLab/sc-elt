@@ -1,116 +1,47 @@
-# =========================
 # Python
-# =========================
-
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Python environments
-
-venv/
 .venv/
+venv/
 env/
-ENV/
-
-# Distribution / packaging
-
 build/
 dist/
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
 
-# =========================
 # Data
-# =========================
-
-data/
-datasets/
-root/
+/data/
+/datasets/
 *.zip
 *.tar
 *.tar.gz
-# =========================
-# Local CLI scripts
-# =========================
 
-src/sample_cli.py
-# =========================
-# Model checkpoints
-# =========================
-
+# Checkpoints and experiment outputs
 checkpoints/
-weights/
-pretrained/
 *.pt
 *.pth
 *.ckpt
-*.bin
 *.safetensors
-
-# =========================
-# Experiment outputs
-# =========================
-
 outputs/
-runs/
 results/
 samples/
-generated/
 logs/
-
-# TensorBoard
-
-tensorboard/
-events.out.tfevents.*
-
-# Weights & Biases
-
 wandb/
 
-# =========================
-# Configuration secrets
-# =========================
+# Keep small test fixtures
+!tests/data/
 
+# Secrets
 .env
 *.env
 
-# =========================
-# Jupyter
-# =========================
-
-.ipynb_checkpoints/
-
-# =========================
-# IDE / Editors
-# =========================
-
+# Editors / OS
 .vscode/
 .idea/
-
-# =========================
-# OS files
-# =========================
-
+.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
 
-# =========================
-# Temporary files
-# =========================
-
-*.tmp
-*.temp
-*.log
-*.bak
-*.swp
-
-# =========================
-# Local debugging / generated files
-# =========================
-
-check_scaling_factor.py
-samples_grid.pngassets/raw/
-assets/raw/
-assets/raw/
-assets/raw/
+# Raw figure exports
 assets/raw/

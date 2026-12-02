@@ -1,15 +1,12 @@
-# Base config for Oxford Flowers-102 (TEMPLATE, adapt paths to your machine).
-# Use it instead of default.yaml:
-#   python src/train.py --config configs/flowers102.yaml --model-config configs/vae.yaml
-#
-# Same as configs/default.yaml except for the `data` block. Flowers-102 is read with the
-# generic `imagefolder` loader, which expects  <root>/train/<class>/*.jpg  and  <root>/test/<class>/*.jpg
+# Base configuration for Oxford Flowers-102 (256x256), used for all reported generative runs.
+# Same as default.yaml except for the data block. Prepare the data with:
+#   python scripts/prepare_flowers102.py --out data/flowers102
 seed: 123
 
 data:
   name: flowers102
+  dataset: imagefolder             # expects <root>/train/<class>/*.jpg and <root>/test/<class>/*.jpg
   root: ./data/flowers102
-  dataset: imagefolder
   image_size: 256
   batch_size: 32
   num_workers: 4
@@ -30,22 +27,18 @@ scheduler:
 
 train:
   total_steps: 100000
-  ema_window_ratio: 0.01
   gradient_accumulation_steps: 4
+  ema_window_ratio: 0.01
   mixed_precision: bf16
   use_compile: false
   benchmark: true
   allow_tf32: true
+  deterministic: false
   grad_clip_norm: 1.0
   log_every: 100
   ckpt_every: 10000
   checkpoints_dir: checkpoints
-  deterministic: false
-
-repa:
-  enabled: false
-  lambda: 0.5
-  encoder: dinov2
+  resume: null
 
 wandb_checkpoint:
   enabled: true
