@@ -1,59 +1,32 @@
-seed: 123
-
-# ============================================================
-# DiT Model
-# ============================================================
-
+# Stage 2 baseline: DiT-B (12 blocks, hidden 768, 2D RoPE) on cached VAE latents.
 model:
   name: dit
   variant: DiT-B
-
   attention:
     type: rope
-
   dit:
-    cfg_dropout: 0.1
-    dropout: 0.0
+    latent_dim: 4
     grid_h: 32
     grid_w: 32
-    latent_dim: 4
     mlp_ratio: 4.0
-    num_classes: 1000
-
-# ============================================================
-# Diffusion
-# ============================================================
+    num_classes: 1000              # label-embedding size (kept at 1000 so trained checkpoints load)
+    cfg_dropout: 0.1               # probability of dropping the label (classifier-free guidance)
+    dropout: 0.0
 
 diffusion:
-  beta_end: 0.02
+  timestep: 1000
+  schedule: linear                 # linear | cosine
   beta_start: 0.0001
+  beta_end: 0.02
   cosine_s: 0.008
   learn_sigma: false
-  schedule: linear
-  timestep: 1000
-
-# ============================================================
-# Conditioning
-# ============================================================
-
-conditioning:
-  enabled: false
-
-# ============================================================
-# Loss
-# ============================================================
 
 loss:
   diffusion: mse
 
-# ============================================================
-# Evaluation
-# ============================================================
-
 eval:
   every: 5000
-
-  fid:
+  fid:                             # generation FID against the test split
     enabled: true
     fid_num_samples: 1000
     sample_batch_size: 64
@@ -61,27 +34,10 @@ eval:
     guidance_scale: 1.0
     eta: 0.0
 
-# ============================================================
-# Sampling
-# ============================================================
-
-sampling:
+sampling:                          # image grid logged to W&B during training
   enabled: true
   every: 5000
-  save_dir: samples
-  checkpoint: null
-  diffusion: {}
-
-# ============================================================
-# ELT
-# ============================================================
-
-elt:
-  enabled: false
-
-# ============================================================
-# VAE
-# ============================================================
+  diffusion: {}                    # optional: num_images, num_steps, guidance_scale, eta, sampler
 
 vae:
-  checkpoint: ./checkpoints/vae_ffhq_256_run4/vae_run4_final.pt
+  checkpoint: ./checkpoints/vae_flowers102_256_run1/vae_run1_final.pt   # set to your trained VAE

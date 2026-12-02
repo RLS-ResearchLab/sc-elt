@@ -1,48 +1,49 @@
+"""Build a class-balanced ImageNet subset index (N images per class) for ``data.subset_indices``.
+
+Example
+-------
+python scripts/create_imagenet_subset.py --root ./data/imagenet/data --per-class 200 \
+    --output ./data/imagenet_200k_indices.pt
+"""
+
+import argparse
 import glob
 import random
-import torch
+
 import pyarrow.parquet as pq
+import torch
 
-ROOT = "./data/imagenet/data"
-OUTPUT = "./data/imagenet_200k_indices.pt"
 
-SEED = 42
-PER_CLASS = 200
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    p.add_argument("--root", default="./data/imagenet/data", help="Directory with train-*.parquet shards")
+    p.add_argument("--output", default="./data/imagenet_200k_indices.pt")
+    p.add_argument("--per-class", type=int, default=200)
+    p.add_argument("--seed", type=int, default=42)
+    args = p.parse_args()
 
-files = sorted(glob.glob(f"{ROOT}/train-*.parquet"))
+    files = sorted(glob.glob(f"{args.root}/train-*.parquet"))
+    if not files:
+        raise SystemExit(f"No train-*.parquet files in {args.root}")
 
-class_indices = {}
-global_index = 0
+    by_class: dict[int, list[int]] = {}
+    index = 0
+    for file in files:
+        for label in pq.read_table(file, columns=["label"])["label"].to_pylist():
+            by_class.setdefault(label, []).append(index)
+            index += 1
 
-for file in files:
-    table = pq.read_table(file, columns=["label"])
-    labels = table["label"].to_pylist()
+    rng = random.Random(args.seed)
+    selected = []
+    for label in sorted(by_class):
+        if len(by_class[label]) < args.per_class:
+            raise SystemExit(f"Class {label} has only {len(by_class[label])} images")
+        selected.extend(rng.sample(by_class[label], args.per_class))
+    rng.shuffle(selected)
 
-    for label in labels:
-        class_indices.setdefault(label, []).append(global_index)
-        global_index += 1
+    torch.save(torch.tensor(selected, dtype=torch.long), args.output)
+    print(f"{index} images, {len(by_class)} classes, {len(selected)} selected -> {args.output}")
 
-random.seed(SEED)
 
-selected = []
-
-for label in sorted(class_indices):
-    indices = class_indices[label]
-
-    if len(indices) < PER_CLASS:
-        raise RuntimeError(
-            f"Class {label} has only {len(indices)} images"
-        )
-
-    selected.extend(random.sample(indices, PER_CLASS))
-
-random.shuffle(selected)
-
-indices = torch.tensor(selected, dtype=torch.long)
-
-torch.save(indices, OUTPUT)
-
-print(f"Total ImageNet samples: {global_index}")
-print(f"Number of classes: {len(class_indices)}")
-print(f"Selected samples: {len(indices)}")
-print(f"Saved to: {OUTPUT}")
+if __name__ == "__main__":
+    main()

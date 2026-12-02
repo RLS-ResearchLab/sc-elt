@@ -1,0 +1,1922 @@
+{
+"dit_B": {
+"backbone.blocks.0.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.0.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.0.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.0.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.0.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.0.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.0.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.0.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.0.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.0.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.1.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.1.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.1.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.1.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.1.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.1.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.1.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.1.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.1.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.1.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.10.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.10.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.10.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.10.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.10.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.10.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.10.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.10.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.10.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.10.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.11.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.11.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.11.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.11.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.11.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.11.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.11.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.11.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.11.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.11.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.2.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.2.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.2.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.2.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.2.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.2.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.2.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.2.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.2.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.2.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.3.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.3.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.3.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.3.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.3.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.3.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.3.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.3.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.3.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.3.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.4.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.4.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.4.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.4.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.4.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.4.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.4.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.4.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.4.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.4.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.5.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.5.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.5.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.5.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.5.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.5.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.5.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.5.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.5.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.5.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.6.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.6.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.6.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.6.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.6.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.6.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.6.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.6.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.6.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.6.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.7.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.7.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.7.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.7.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.7.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.7.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.7.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.7.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.7.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.7.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.8.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.8.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.8.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.8.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.8.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.8.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.8.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.8.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.8.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.8.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.9.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.9.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.9.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.9.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.9.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.9.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.9.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.9.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.9.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.9.modulation.mlp.1.weight": [
+4608,
+768
+],
+"final_layer.linear.bias": [
+4
+],
+"final_layer.linear.weight": [
+4,
+768
+],
+"final_layer.modulation.mlp.1.bias": [
+1536
+],
+"final_layer.modulation.mlp.1.weight": [
+1536,
+768
+],
+"t_embedder.embedding_cache": [
+1000,
+768
+],
+"t_embedder.mlp.0.bias": [
+3072
+],
+"t_embedder.mlp.0.weight": [
+3072,
+768
+],
+"t_embedder.mlp.2.bias": [
+768
+],
+"t_embedder.mlp.2.weight": [
+768,
+3072
+],
+"x_embedder.bias": [
+768
+],
+"x_embedder.weight": [
+768,
+4
+],
+"y_embedder.embedding.weight": [
+1001,
+768
+]
+},
+"looped_dit_B": {
+"backbone.blocks.0.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.0.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.0.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.0.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.0.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.0.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.0.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.0.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.0.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.0.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.1.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.1.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.1.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.1.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.1.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.1.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.1.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.1.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.1.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.1.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.10.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.10.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.10.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.10.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.10.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.10.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.10.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.10.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.10.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.10.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.11.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.11.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.11.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.11.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.11.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.11.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.11.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.11.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.11.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.11.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.2.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.2.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.2.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.2.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.2.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.2.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.2.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.2.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.2.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.2.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.3.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.3.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.3.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.3.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.3.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.3.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.3.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.3.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.3.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.3.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.4.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.4.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.4.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.4.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.4.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.4.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.4.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.4.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.4.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.4.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.5.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.5.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.5.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.5.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.5.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.5.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.5.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.5.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.5.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.5.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.6.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.6.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.6.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.6.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.6.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.6.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.6.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.6.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.6.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.6.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.7.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.7.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.7.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.7.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.7.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.7.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.7.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.7.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.7.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.7.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.8.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.8.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.8.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.8.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.8.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.8.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.8.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.8.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.8.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.8.modulation.mlp.1.weight": [
+4608,
+768
+],
+"backbone.blocks.9.attn.out_proj.bias": [
+768
+],
+"backbone.blocks.9.attn.out_proj.weight": [
+768,
+768
+],
+"backbone.blocks.9.attn.qkv.bias": [
+2304
+],
+"backbone.blocks.9.attn.qkv.weight": [
+2304,
+768
+],
+"backbone.blocks.9.mlp.ffn.0.bias": [
+3072
+],
+"backbone.blocks.9.mlp.ffn.0.weight": [
+3072,
+768
+],
+"backbone.blocks.9.mlp.ffn.3.bias": [
+768
+],
+"backbone.blocks.9.mlp.ffn.3.weight": [
+768,
+3072
+],
+"backbone.blocks.9.modulation.mlp.1.bias": [
+4608
+],
+"backbone.blocks.9.modulation.mlp.1.weight": [
+4608,
+768
+],
+"final_layer.linear.bias": [
+4
+],
+"final_layer.linear.weight": [
+4,
+768
+],
+"final_layer.modulation.mlp.1.bias": [
+1536
+],
+"final_layer.modulation.mlp.1.weight": [
+1536,
+768
+],
+"t_embedder.embedding_cache": [
+1000,
+768
+],
+"t_embedder.mlp.0.bias": [
+3072
+],
+"t_embedder.mlp.0.weight": [
+3072,
+768
+],
+"t_embedder.mlp.2.bias": [
+768
+],
+"t_embedder.mlp.2.weight": [
+768,
+3072
+],
+"x_embedder.bias": [
+768
+],
+"x_embedder.weight": [
+768,
+4
+],
+"y_embedder.embedding.weight": [
+1001,
+768
+]
+},
+"vae_L": {
+"decoder.backbone.blocks.0.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.0.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.0.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.0.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.0.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.0.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.0.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.0.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.0.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.0.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.0.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.0.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.1.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.1.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.1.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.1.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.1.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.1.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.1.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.1.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.1.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.1.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.1.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.1.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.10.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.10.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.10.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.10.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.10.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.10.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.10.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.10.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.10.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.10.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.10.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.10.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.11.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.11.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.11.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.11.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.11.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.11.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.11.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.11.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.11.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.11.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.11.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.11.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.2.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.2.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.2.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.2.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.2.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.2.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.2.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.2.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.2.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.2.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.2.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.2.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.3.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.3.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.3.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.3.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.3.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.3.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.3.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.3.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.3.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.3.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.3.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.3.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.4.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.4.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.4.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.4.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.4.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.4.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.4.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.4.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.4.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.4.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.4.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.4.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.5.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.5.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.5.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.5.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.5.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.5.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.5.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.5.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.5.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.5.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.5.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.5.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.6.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.6.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.6.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.6.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.6.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.6.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.6.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.6.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.6.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.6.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.6.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.6.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.7.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.7.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.7.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.7.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.7.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.7.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.7.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.7.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.7.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.7.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.7.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.7.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.8.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.8.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.8.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.8.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.8.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.8.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.8.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.8.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.8.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.8.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.8.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.8.norm2.weight": [
+384
+],
+"decoder.backbone.blocks.9.attn.out_proj.bias": [
+384
+],
+"decoder.backbone.blocks.9.attn.out_proj.weight": [
+384,
+384
+],
+"decoder.backbone.blocks.9.attn.qkv.bias": [
+1152
+],
+"decoder.backbone.blocks.9.attn.qkv.weight": [
+1152,
+384
+],
+"decoder.backbone.blocks.9.mlp.ffn.0.bias": [
+1536
+],
+"decoder.backbone.blocks.9.mlp.ffn.0.weight": [
+1536,
+384
+],
+"decoder.backbone.blocks.9.mlp.ffn.3.bias": [
+384
+],
+"decoder.backbone.blocks.9.mlp.ffn.3.weight": [
+384,
+1536
+],
+"decoder.backbone.blocks.9.norm1.bias": [
+384
+],
+"decoder.backbone.blocks.9.norm1.weight": [
+384
+],
+"decoder.backbone.blocks.9.norm2.bias": [
+384
+],
+"decoder.backbone.blocks.9.norm2.weight": [
+384
+],
+"decoder.latent_proj.bias": [
+384
+],
+"decoder.latent_proj.weight": [
+384,
+4
+],
+"decoder.patch_proj.proj.bias": [
+192
+],
+"decoder.patch_proj.proj.weight": [
+192,
+384
+],
+"encoder.backbone.blocks.0.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.0.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.0.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.0.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.0.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.0.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.0.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.0.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.0.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.0.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.0.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.0.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.1.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.1.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.1.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.1.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.1.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.1.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.1.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.1.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.1.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.1.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.1.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.1.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.10.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.10.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.10.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.10.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.10.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.10.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.10.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.10.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.10.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.10.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.10.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.10.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.11.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.11.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.11.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.11.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.11.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.11.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.11.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.11.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.11.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.11.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.11.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.11.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.2.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.2.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.2.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.2.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.2.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.2.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.2.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.2.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.2.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.2.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.2.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.2.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.3.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.3.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.3.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.3.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.3.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.3.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.3.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.3.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.3.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.3.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.3.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.3.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.4.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.4.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.4.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.4.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.4.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.4.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.4.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.4.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.4.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.4.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.4.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.4.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.5.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.5.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.5.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.5.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.5.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.5.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.5.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.5.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.5.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.5.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.5.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.5.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.6.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.6.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.6.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.6.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.6.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.6.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.6.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.6.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.6.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.6.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.6.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.6.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.7.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.7.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.7.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.7.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.7.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.7.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.7.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.7.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.7.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.7.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.7.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.7.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.8.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.8.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.8.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.8.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.8.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.8.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.8.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.8.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.8.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.8.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.8.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.8.norm2.weight": [
+384
+],
+"encoder.backbone.blocks.9.attn.out_proj.bias": [
+384
+],
+"encoder.backbone.blocks.9.attn.out_proj.weight": [
+384,
+384
+],
+"encoder.backbone.blocks.9.attn.qkv.bias": [
+1152
+],
+"encoder.backbone.blocks.9.attn.qkv.weight": [
+1152,
+384
+],
+"encoder.backbone.blocks.9.mlp.ffn.0.bias": [
+1536
+],
+"encoder.backbone.blocks.9.mlp.ffn.0.weight": [
+1536,
+384
+],
+"encoder.backbone.blocks.9.mlp.ffn.3.bias": [
+384
+],
+"encoder.backbone.blocks.9.mlp.ffn.3.weight": [
+384,
+1536
+],
+"encoder.backbone.blocks.9.norm1.bias": [
+384
+],
+"encoder.backbone.blocks.9.norm1.weight": [
+384
+],
+"encoder.backbone.blocks.9.norm2.bias": [
+384
+],
+"encoder.backbone.blocks.9.norm2.weight": [
+384
+],
+"encoder.mu_logvar_head.bias": [
+8
+],
+"encoder.mu_logvar_head.weight": [
+8,
+384
+],
+"encoder.patch_embed.embed.bias": [
+384
+],
+"encoder.patch_embed.embed.weight": [
+384,
+192
+]
+}
+}

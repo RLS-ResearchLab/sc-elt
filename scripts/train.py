@@ -11,7 +11,7 @@ python scripts/train.py --config configs/flowers102.yaml --model-config configs/
 import argparse
 
 from sc_elt.config import load_config
-from sc_elt.trainer import build_trainer
+from sc_elt.training import Trainer
 
 
 def parse_args():
@@ -38,7 +38,7 @@ def main():
     if args.resume is not None:
         cfg["train"]["resume"] = args.resume
 
-    build_trainer(cfg).train()
+    Trainer(cfg).fit()
 
 
 if __name__ == "__main__":

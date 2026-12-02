@@ -1,437 +1,123 @@
+"""Evaluators run periodically during training. Each returns an :class:`EvalResult`."""
+
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+
 import torch
+import torch.nn as nn
 import torchvision.utils as vutils
-import matplotlib.pyplot as plt
+from torch.utils.data import DataLoader
 
-from dataclasses import dataclass
-
-from .utils import denormalize, sample_labels
 from .data import extract_images
-
-
-# ============================================================
-# Evaluation Configs
-# ============================================================
-
-@dataclass
-class ReconstructionEvalConfig:
-    enabled: bool = True
-    num_images: int = 8
+from .diffusion import Sampler
+from .inference import ImageGenerator
+from .models import VAE
+from .utils import denormalize, sample_labels
 
 
 @dataclass
-class FIDEvalConfig:
-    enabled: bool = True
-    fid_num_samples: int = 1000
-    sample_batch_size: int = 64
-    ddim_steps: int = 50
-    guidance_scale: float = 1.0
-    eta: float = 0.0
+class EvalResult:
+    metrics: dict[str, float]
+    images: dict[str, torch.Tensor] = field(default_factory=dict)
 
 
-@dataclass
-class VAEEvalConfig:
-    reconstruction: ReconstructionEvalConfig
-    fid: FIDEvalConfig
-
-
-@dataclass
-class DiTEvalConfig:
-    fid: FIDEvalConfig
-
-
-@dataclass
-class ELTEvalConfig:
-    """Placeholder for future ELT evaluation configuration."""
-    pass
-
-
-# ============================================================
-# Base Evaluator
-# ============================================================
-
-class Evaluator:
-    """Base class for all evaluators."""
-
-    def __init__(self, cfg, device):
-        self.cfg = cfg
-        self.device = device
-
-    @torch.no_grad()
-    def evaluate(self):
-        raise NotImplementedError(
-            f"{self.__class__.__name__} must implement evaluate()."
-        )
-
-
-# ============================================================
-# Reconstruction Evaluator
-# ============================================================
-
-class ReconstructionEvaluator(Evaluator):
-
-    def __init__(
-        self,
-        cfg,
-        model,
-        dataloader,
-        device,
-    ):
-        super().__init__(cfg, device)
-        self.model = model
-        self.dataloader = dataloader
-
-    @torch.no_grad()
-    def evaluate(self):
-        was_training = self.model.training
-        self.model.eval()
-
-        total_loss = 0.0
-        count = 0
-
-        originals = []
-        reconstructions = []
-
-        try:
-            for batch in self.dataloader:
-                images = extract_images(batch)
-                images = images.to(self.device, non_blocking=True)
-
-                output = self.model(images)
-                recon = output["recon"]
-
-                mse = torch.mean((images - recon) ** 2)
-
-                total_loss += mse.item()
-                count += 1
-
-                # Store images for visualization.
-                if len(originals) < self.cfg.num_images:
-                    remaining = self.cfg.num_images - len(originals)
-
-                    originals.append(images[:remaining].cpu())
-                    reconstructions.append(recon[:remaining].cpu())
-
-        finally:
-            self.model.train(was_training)
-
-        originals = torch.cat(
-            originals,
-            dim=0,
-        )[:self.cfg.num_images]
-
-        reconstructions = torch.cat(
-            reconstructions,
-            dim=0,
-        )[:self.cfg.num_images]
-
-        return {
-            "metrics": {
-                "reconstruction_mse": total_loss / count,
-            },
-            "images": {
-                "originals": originals,
-                "reconstructions": reconstructions,
-            },
-        }
-
-
-# ============================================================
-# FID Evaluator
-# ============================================================
-
-class FIDEvaluator(Evaluator):
-
-    def __init__(
-        self,
-        cfg,
-        fid_metric,
-        real_loader,
-        model,
-        vae,
-        diffusion,
-        scaling_factor,
-        device,
-    ):
-        super().__init__(cfg, device)
-
-        self.metric = fid_metric
-        self.real_loader = real_loader
-        self.model = model
-        self.vae = vae
-        self.scaling_factor = scaling_factor
-        self.diffusion = diffusion
-
-    @torch.no_grad()
-    def evaluate(self):
-        was_training = self.model.training
-        self.model.eval()
-
-        try:
-            self.metric.reset()
-
-            # Real images.
-            for batch in self.real_loader:
-                images = extract_images(batch)
-                images = images.to(self.device)
-
-                # [-1, 1] -> [0, 1].
-                images = denormalize(images)
-                self.metric.update(images, real=True)
-
-            # Generated images.
-            generated = 0
-
-            while generated < self.cfg.fid_num_samples:
-                batch_size = min(
-                    self.cfg.sample_batch_size,
-                    self.cfg.fid_num_samples - generated,
-                )
-
-                y = sample_labels(
-                    self.model.effective_num_classes,
-                    batch_size,
-                    self.device,
-                    mode="random",
-                )
-
-                z = self.diffusion.sample(
-                    self.model,
-                    shape=(
-                        batch_size,
-                        self.model.cfg.grid_h * self.model.cfg.grid_w,
-                        self.model.in_channels,
-                    ),
-                    y=y,
-                    sampler="ddim",
-                    num_steps=self.cfg.ddim_steps,
-                    guidance_scale=self.cfg.guidance_scale,
-                    eta=self.cfg.eta,
-                    device=self.device,
-                )
-
-                images = self.vae.decoder(z / self.scaling_factor)
-                images = denormalize(images)
-
-                self.metric.update(images, real=False)
-                generated += batch_size
-
-            fid = self.metric.compute().item()
-
-        finally:
-            self.model.train(was_training)
-
-        return {
-            "metrics": {
-                "fid": fid,
-            },
-        }
-
-class VAEFIDEvaluator(Evaluator):
-    def __init__(self, cfg, fid_metric, real_loader, model, device):
-        super().__init__(cfg, device)
-        self.metric = fid_metric
-        self.real_loader = real_loader
-        self.model = model
-
-    @torch.no_grad()
-    def evaluate(self):
-        was_training = self.model.training
-        self.model.eval()
-
-        try:
-            self.metric.reset()
-            count = 0
-
-            for batch in self.real_loader:
-                if count >= self.cfg.fid_num_samples:
-                    break
-
-                images = extract_images(batch).to(self.device)
-                n = min(images.size(0), self.cfg.fid_num_samples - count)
-                images = images[:n]
-
-                self.metric.update(denormalize(images), real=True)
-
-                recon = self.model(images)["recon"]
-                self.metric.update(denormalize(recon), real=False)
-
-                count += n
-
-            fid = self.metric.compute().item()
-
-        finally:
-            self.model.train(was_training)
-
-        return {"metrics": {"fid": fid}}
-# ============================================================
-# VAE Evaluator Builder
-# ============================================================
-
-def build_vae_evaluators(cfg, model, loaders, device, fid_metric=None):
-    evaluators = {}
-
-    if cfg.reconstruction.enabled:
-        evaluators["reconstruction"] = ReconstructionEvaluator(
-            cfg=cfg.reconstruction,
-            model=model,
-            dataloader=loaders["test"],
-            device=device,
-        )
-
-    if cfg.fid.enabled:
-        evaluators["fid"] = VAEFIDEvaluator(
-            cfg=cfg.fid,
-            fid_metric=fid_metric,
-            real_loader=loaders["test"],
-            model=model,
-            device=device,
-        )
-
-    return evaluators
-
-
-# ============================================================
-# DiT Evaluator Builder
-# ============================================================
-
-def build_dit_evaluators(
-    cfg,
-    model,
-    vae,
-    diffusion,
-    scaling_factor,
-    loaders,
-    fid_metric,
-    device,
-):
-    evaluators = {}
-
-    if cfg.fid.enabled:
-        evaluators["fid"] = FIDEvaluator(
-            cfg=cfg.fid,
-            fid_metric=fid_metric,
-            real_loader=loaders["test"],
-            model=model,
-            vae=vae,
-            diffusion=diffusion,
-            scaling_factor=scaling_factor,
-            device=device,
-        )
-
-    return evaluators
-
-
-# ============================================================
-# ELT Evaluator Builder
-# ============================================================
-
-def build_elt_evaluators(
-    cfg,
-    model,
-    vae,
-    diffusion,
-    loaders,
-    device,
-    fid_metric=None,
-):
-    raise NotImplementedError(
-        "ELT evaluator builder not implemented."
-    )
-
-
-# ============================================================
-# Evaluator Factory
-# ============================================================
-
-def build_evaluators(cfg, model, loaders, device, **kwargs):
-    model_name = cfg["model"]["name"]
-
-    if model_name == "vae":
-        eval_cfg = VAEEvalConfig(
-            reconstruction=ReconstructionEvalConfig(
-                **cfg["eval"]["reconstruction"],
-            ),
-            fid=FIDEvalConfig(
-                **cfg["eval"]["fid"],
-            ),
-        )
-
-        return build_vae_evaluators(
-            cfg=eval_cfg,
-            model=model,
-            loaders=loaders,
-            device=device,
-            fid_metric=kwargs.get("fid_metric")
-        )
-
-    if model_name == "dit":
-        eval_cfg = DiTEvalConfig(
-            fid=FIDEvalConfig(
-                **cfg["eval"]["fid"],
-            ),
-        )
-
-        return build_dit_evaluators(
-            cfg=eval_cfg,
-            model=model,
-            loaders=loaders,
-            fid_metric=kwargs.get("fid_metric"),
-            vae=kwargs["vae"],
-            diffusion=kwargs["diffusion"],
-            scaling_factor=kwargs["scaling_factor"],
-            device=device,
-        )
-
-    if model_name == "elt":
-        raise NotImplementedError(
-            "ELT evaluator builder not implemented."
-        )
-
-    raise ValueError(f"Unknown model '{model_name}'.")
-
-
-# ============================================================
-# Utilities
-# ============================================================
-
-def visualize_reconstruction(
-    originals,
-    reconstructions,
-    save_path=None,
-    show=False,
-):
-    comparison = torch.cat(
-        [originals, reconstructions],
-        dim=0,
-    )
-
-    grid = vutils.make_grid(
-        comparison,
-        nrow=len(originals),
-        normalize=True,
-        value_range=(-1, 1),
-    )
-
-    if save_path is not None:
-        vutils.save_image(grid, save_path)
-
-    if show:
-        plt.figure(figsize=(12, 4))
-        plt.imshow(grid.permute(1, 2, 0))
-        plt.axis("off")
-        plt.show()
-
-    return grid
-
-
-def build_fid_metric(cfg, device):
+def build_fid_metric(device, reset_real_features: bool = True):
     from torchmetrics.image.fid import FrechetInceptionDistance
 
-    metric = FrechetInceptionDistance(
-        feature=2048,
-        normalize=True,
-    )
+    return FrechetInceptionDistance(feature=2048, normalize=True, reset_real_features=reset_real_features).to(device)
 
-    metric.to(device)
 
-    return metric
+def reconstruction_grid(originals: torch.Tensor, reconstructions: torch.Tensor) -> torch.Tensor:
+    """Top row: originals, bottom row: reconstructions (inputs in [-1, 1])."""
+    both = torch.cat([originals, reconstructions], dim=0)
+    return vutils.make_grid(both, nrow=len(originals), normalize=True, value_range=(-1, 1))
+
+
+class Evaluator(ABC):
+    """Computes metrics for the model passed in (the trainer passes the EMA weights)."""
+
+    @abstractmethod
+    def evaluate(self, model: nn.Module) -> EvalResult: ...
+
+
+class ReconstructionEvaluator(Evaluator):
+    """Pixel MSE of VAE reconstructions over a split, plus a grid of the first images."""
+
+    def __init__(self, loader: DataLoader, device, num_images: int = 8):
+        self.loader, self.device, self.num_images = loader, device, num_images
+
+    @torch.no_grad()
+    def evaluate(self, model: VAE) -> EvalResult:
+        sq_err, count, shown = 0.0, 0, None
+        for batch in self.loader:
+            images = extract_images(batch).to(self.device, non_blocking=True)
+            recon = model(images)["recon"]
+            sq_err += (images - recon).pow(2).mean(dim=(1, 2, 3)).sum().item()
+            count += images.shape[0]
+            if shown is None:
+                shown = (images[: self.num_images].cpu(), recon[: self.num_images].cpu())
+        return EvalResult({"reconstruction_mse": sq_err / count}, {"reconstruction": reconstruction_grid(*shown)})
+
+
+class ReconstructionFIDEvaluator(Evaluator):
+    """FID between real images and their own VAE reconstructions (reconstruction fidelity)."""
+
+    def __init__(self, loader: DataLoader, device, num_samples: int):
+        self.loader, self.device, self.num_samples = loader, device, num_samples
+        self.metric = build_fid_metric(device)
+
+    @torch.no_grad()
+    def evaluate(self, model: VAE) -> EvalResult:
+        self.metric.reset()
+        seen = 0
+        for batch in self.loader:
+            images = extract_images(batch).to(self.device)[: self.num_samples - seen]
+            self.metric.update(denormalize(images), real=True)
+            self.metric.update(denormalize(model(images)["recon"]), real=False)
+            seen += images.shape[0]
+            if seen >= self.num_samples:
+                break
+        return EvalResult({"fid": self.metric.compute().item()})
+
+
+class GenerationFIDEvaluator(Evaluator):
+    """FID between a real split and images generated from noise with random class labels."""
+
+    def __init__(
+        self,
+        real_loader: DataLoader,
+        vae: VAE,
+        sampler: Sampler,
+        scaling_factor: float,
+        device,
+        num_samples: int = 1000,
+        batch_size: int = 64,
+        num_steps: int = 50,
+        guidance_scale: float = 1.0,
+    ):
+        self.real_loader, self.vae, self.sampler, self.scaling_factor = real_loader, vae, sampler, scaling_factor
+        self.device, self.num_samples, self.batch_size = device, num_samples, batch_size
+        self.num_steps, self.guidance_scale = num_steps, guidance_scale
+        self.metric = build_fid_metric(device, reset_real_features=False)
+        self._real_done = False
+
+    @torch.no_grad()
+    def _add_real_images(self):
+        for batch in self.real_loader:
+            self.metric.update(denormalize(extract_images(batch).to(self.device)), real=True)
+        self._real_done = True
+
+    @torch.no_grad()
+    def evaluate(self, model: nn.Module) -> EvalResult:
+        if not self._real_done:
+            self._add_real_images()
+        self.metric.reset()  # keeps the real statistics
+        generator = ImageGenerator(model, self.vae, self.sampler, self.scaling_factor)
+        done = 0
+        while done < self.num_samples:
+            n = min(self.batch_size, self.num_samples - done)
+            labels = sample_labels(model.effective_num_classes, n, self.device)
+            images = generator.generate(n, labels, self.num_steps, self.guidance_scale, device=self.device)
+            self.metric.update(images, real=False)
+            done += n
+        return EvalResult({"fid": self.metric.compute().item()})

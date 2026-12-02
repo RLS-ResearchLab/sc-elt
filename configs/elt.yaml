@@ -1,35 +1,57 @@
+# ELT: Looped-DiT-B + inter-loop self-distillation (ILSD). The final loop's prediction is the
+# teacher (stop-gradient); the predictions after the intermediate loops are the students.
 model:
-  name: vae
-  variant: L
-
-  vae:
-    patch_size: 8
-    in_channels: 3
-
+  name: looped_dit
+  variant: Looped-DiT-B
+  attention:
+    type: rope
+  dit:
     latent_dim: 4
-
-    attention_type: rope
-
+    grid_h: 32
+    grid_w: 32
     mlp_ratio: 4.0
+    num_classes: 1000
+    cfg_dropout: 0.1
     dropout: 0.0
-    bias: true
+    loop_steps: 4
+
+diffusion:
+  timestep: 1000
+  schedule: linear
+  beta_start: 0.0001
+  beta_end: 0.02
+  cosine_s: 0.008
+  learn_sigma: false
 
 loss:
-  beta: 1.0e-6
-  lpips_weight: 0.1
-  reconstruction: mse
+  diffusion: mse
 
 eval:
-  every: 1000
-
-  reconstruction:
-    enabled: true
-    num_images: 8
-    
+  every: 5000
   fid:
     enabled: true
     fid_num_samples: 1000
+    sample_batch_size: 64
+    ddim_steps: 50
+    guidance_scale: 1.0
+    eta: 0.0
 
-train:
-  total_steps: 50000
-  resume: null
+sampling:
+  enabled: true
+  every: 5000
+  diffusion: {}
+
+elt:
+  enabled: true
+  strategy: fixed                  # fixed: distil intermediate_loops | random: one loop in [l_min, loop_steps - 1]
+  intermediate_loops: [1, 2, 3]
+  l_min: 1
+  distillation:
+    type: mse                      # mse | smooth_l1
+    lambda: 0.5
+    schedule:
+      name: linear_warmup          # constant | linear_warmup
+      warmup_ratio: 0.1            # TODO: confirm against the W&B config of the reported ELT run
+
+vae:
+  checkpoint: ./checkpoints/vae_flowers102_256_run1/vae_run1_final.pt

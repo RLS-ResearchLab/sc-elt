@@ -1,81 +1,44 @@
+# Base configuration (FFHQ 256, Parquet shards). Stage configs (vae.yaml, dit.yaml, ...) are
+# deep-merged on top of this file:
+#   python scripts/train.py --config configs/default.yaml --model-config configs/vae.yaml
 seed: 123
-
-
-# ============================================================
-# Data
-# ============================================================
 
 data:
   name: ffhq
+  dataset: ffhq_parquet            # cifar10 | imagefolder | imagenet_parquet | ffhq_parquet
   root: ./data/ffhq_256/data
-  dataset: ffhq_parquet
   image_size: 256
   batch_size: 32
   num_workers: 4
   latent_cache_path_train: ./data/ffhq_256/latents_train
   latent_cache_path_test: ./data/ffhq_256/latents_test
-# ============================================================
-# Optimizer
-# ============================================================
 
 optimizer:
-
   name: adamw
-
   lr: 5.0e-5
-
   weight_decay: 0.01
-
-  betas:
-    - 0.9
-    - 0.999
-
+  betas: [0.9, 0.999]
   eps: 1.0e-8
-
   fused: true
 
-
-
-# ============================================================
-# Scheduler
-# ============================================================
-
 scheduler:
-  name: linear_warmup_constant
-  warmup_ratio: 0.1
-
-
-# ============================================================
-# Training
-# ============================================================
+  name: linear_warmup_constant     # constant | linear_warmup_constant | linear_warmup_cosine
+  warmup_ratio: 0.1                # fraction of optimizer steps
 
 train:
-
-  total_steps: 100000
-  ema_window_ratio: 0.01
-  gradient_accumulation_steps: 4
-
+  total_steps: 100000              # micro-batches; optimizer steps = total_steps / gradient_accumulation_steps
+  gradient_accumulation_steps: 4   # effective batch = batch_size x 4
+  ema_window_ratio: 0.01           # EMA window = 1% of the optimizer steps
   mixed_precision: bf16
-
   use_compile: false
-
   benchmark: true
-
   allow_tf32: true
-
-  grad_clip_norm: 1.0
-
-  log_every: 100
-
-  ckpt_every: 10000
-
-  checkpoints_dir: checkpoints
   deterministic: false
-
-repa:
-  enabled: false
-  lambda: 0.5
-  encoder: dinov2
+  grad_clip_norm: 1.0
+  log_every: 100
+  ckpt_every: 10000
+  checkpoints_dir: checkpoints
+  resume: null                     # path to a checkpoint, or "latest"
 
 wandb_checkpoint:
   enabled: true

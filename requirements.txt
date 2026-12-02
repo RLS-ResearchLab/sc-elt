@@ -1,15 +1,14 @@
+# Pinned environment used for the reported runs (Python 3.11, CUDA GPU).
+# For development, prefer:  pip install -e ".[dev]"
 torch==2.12.1
 torchvision==0.27.1
-
+accelerate
+torchmetrics[image]
+torch-fidelity
 lpips
-matplotlib
 numpy
 pillow
 pyarrow
 pyyaml
-scikit-learn
-scipy
-torchmetrics
-tqdm
 wandb
-torch-fidelity
+matplotlib
